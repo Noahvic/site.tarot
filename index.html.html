@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot da Estrela</title>
+    <style>
+        /* Estilização Geral e Fundo */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #1a0a2e 0%, #05020a 100%);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Estrelas de Fundo (Animação Simples) */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+            z-index: -1;
+            animation: moveStars 100s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        /* Container da Carta */
+        .card-container {
+            width: 300px;
+            height: 500px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        /* A Carta em si */
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            border-radius: 15px;
+        }
+
+        /* Quando a carta for clicada */
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Lados da Carta */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            border: 2px solid #daa520;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* Frente (Costas da carta de tarot) */
+        .card-front {
+            background: linear-gradient(135deg, #2e1065, #4c1d95);
+            background-image: url('https://www.transparenttextures.com/patterns/sacred-geometry.png');
+        }
+
+        .card-front h2 {
+            font-size: 1.5rem;
+            color: #daa520;
+            text-shadow: 0 0 10px rgba(218, 165, 32, 0.8);
+        }
+
+        .card-front p {
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Verso (A Estrela / Atendimento) */
+        .card-back {
+            background: #0f172a;
+            transform: rotateY(180deg);
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+
+        .card-back h2 {
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .icon-star {
+            font-size: 50px;
+            color: #fbbf24;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px #fbbf24);
+        }
+
+        /* Botão do WhatsApp */
+        .btn-whatsapp {
+            margin-top: 25px;
+            padding: 12px 20px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+            background-color: #1ebe57;
+        }
+
+        /* Texto de instrução */
+        .instruction {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="card-container" onclick="flipCard()">
+        <div class="card" id="tarotCard">
+            <!-- Lado da Frente -->
+            <div class="card-front">
+                <div class="icon-star">✧</div>
+                <h2>Tarot da Estrela</h2>
+                <p>Toque para revelar seu destino</p>
+            </div>
+
+            <!-- Lado de Trás (Revelado) -->
+            <div class="card-back">
+                <div class="icon-star">★</div>
+                <h2>A Estrela</h2>
+                <p>Esperança, inspiração e caminhos iluminados guiam o seu momento.</p>
+                
+                <a href="https://wa.me/558896714892?text=Olá! Tirei a carta no seu site e gostaria de marcar um atendimento de Tarot..." 
+                   class="btn-whatsapp" target="_blank">
+                   Marcar Atendimento
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="instruction">Clique na carta</div>
+
+    <script>
+        function flipCard() {
+            const card = document.getElementById('tarotCard');
+            card.classList.toggle('flipped');
+        }
+    </script>
+
+</body>
+</html>
